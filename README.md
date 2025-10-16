@@ -48,38 +48,8 @@ export TW_DRY_RUN=0
 python twitter_bot.py
 ```
 
-Preparing this repo for GitHub (keep secrets out)
-
-- Never commit your `.env` file. Add `.env` to `.gitignore` before committing.
-- Include `.env.example` (already present) with placeholder values so others know which variables to set.
-- If you accidentally committed secrets, remove them immediately and rotate the keys. To stop tracking a committed `.env` file:
-
-```bash
-git rm --cached .env
-git commit -m "Stop tracking .env"
-```
-
-If secrets were pushed to a public repository, removing the file from the latest commit is not enough — you'll need to purge history (tools: `git filter-repo` or BFG Repo-Cleaner) and then rotate any exposed keys.
-
-Recommendations for sharing on GitHub
-
-- Keep `DRY_RUN` default True in the repo so newcomers don't accidentally perform live actions.
-- Provide a clear `.env.example` and setup instructions (already included).
-- Use GitHub Secrets + Actions for CI jobs that need real credentials instead of storing keys in the repo.
-
-Further improvements (optional)
-
-- Add a small CLI (argparse) to toggle modes (`--dry-run` / `--live`).
-- Add persistent storage (SQLite) to record which tweets/users you've already processed and avoid duplicates.
-- Implement robust rate-limit handling and exponential backoff.
 
 License / Disclaimer
 
 This code is an educational example. Use responsibly. I am not responsible for any account actions or policy violations resulting from running the bot.
 
-If you want, I can:
-- Add `.gitignore` entry for `.env` (if not present).
-- Add a CLI flag to switch between dry-run and live mode.
-- Help remove accidentally committed keys from your git history.
-
-Tell me which of those you'd like next.
